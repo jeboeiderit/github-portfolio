@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Jeboei Derit – Portfolio</title>
+<meta name="description" content="Portfolio of projects by John Jeboei Derit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* Applies saved settings before first paint to avoid a flash of the wrong theme. */
+window.DEFAULTS = { theme: 'system', accent: '#5b7ba6', font: 'inter', size: 17, width: 720, density: 'comfortable' };
+window.FONTS = {
+  inter:  "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+  plex:   "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+  source: "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+  system: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  serif:  "'Source Serif 4', Georgia, 'Times New Roman', serif"
+};
+window.loadSettings = function () {
+  try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem('portfolio-settings') || '{}')); }
+  catch (e) { return Object.assign({}, DEFAULTS); }
+};
+window.applySettings = function (s) {
+  var r = document.documentElement;
+  var dark = s.theme === 'dark' || (s.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  r.setAttribute('data-theme', dark ? 'dark' : 'light');
+  r.style.setProperty('--accent', s.accent);
+  r.style.setProperty('--font', FONTS[s.font] || FONTS.inter);
+  r.style.setProperty('--size', s.size + 'px');
+  r.style.setProperty('--width', s.width + 'px');
+  r.setAttribute('data-density', s.density);
+};
+applySettings(loadSettings());
+</script>
+
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --text: #1f2430; --muted: #5d6675; --line: #e2e5eb;
+  --link: color-mix(in srgb, var(--accent) 82%, #000);
+  --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --font: 'Inter', system-ui, sans-serif; --size: 17px; --width: 720px; --gap: 3.5rem;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #15181d; --surface: #1b1f26; --text: #dde1e8; --muted: #9aa3b2; --line: #2a303a;
+  --link: color-mix(in srgb, var(--accent) 60%, #fff);
+  --tint: color-mix(in srgb, var(--accent) 16%, transparent);
+  color-scheme: dark;
+}
+:root[data-density="compact"] { --gap: 2.25rem; }
+:root[data-density="spacious"] { --gap: 5rem; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: var(--size); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; transition: background .25s, color .25s;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: calc(var(--width) + 3rem); margin: 0 auto; padding: 0 1.5rem; }
+
+/* Top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
+.bar nav { display: flex; gap: 1.5rem; font-size: .9rem; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--text); }
+.tools { display: flex; gap: .5rem; }
+.btn {
+  font: inherit; font-size: .85rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: .35rem .75rem; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+
+/* Sections */
+header.intro { padding: 5rem 0 var(--gap); }
+h1 { font-size: 2.1rem; line-height: 1.2; font-weight: 600; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.role { color: var(--muted); margin: 0 0 1.5rem; font-size: 1.05rem; }
+.lead { max-width: 62ch; margin: 0; }
+section { padding: 0 0 var(--gap); scroll-margin-top: 4.5rem; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 1.25rem; }
+p { margin: 0 0 1rem; max-width: 66ch; }
+
+/* Projects */
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.chip {
+  font: inherit; font-size: .82rem; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; cursor: pointer;
+}
+.chip:hover { color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--tint); color: var(--link); border-color: transparent; }
+.project { border-top: 1px solid var(--line); padding: 1.25rem 0; }
+.project:last-child { border-bottom: 1px solid var(--line); }
+.project h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .25rem; }
+.project h3 a { color: var(--text); text-decoration: none; }
+.project h3 a:hover { color: var(--link); text-decoration: underline; }
+.project p { color: var(--muted); margin: 0 0 .5rem; font-size: .95rem; }
+.meta { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.empty { color: var(--muted); }
+
+/* Skills & contact */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.25rem 2rem; }
+.skills h3 { font-size: .95rem; font-weight: 600; margin: 0 0 .25rem; }
+.skills p { font-size: .92rem; color: var(--muted); margin: 0; }
+.links { list-style: none; padding: 0; margin: 0; }
+.links li { margin-bottom: .35rem; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .85rem; }
+
+/* Settings panel */
+.panel {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(340px, 100%); z-index: 10;
+  background: var(--surface); border-left: 1px solid var(--line); padding: 1.25rem 1.25rem 2rem;
+  overflow-y: auto; transform: translateX(100%); transition: transform .25s; visibility: hidden;
+}
+.panel.open { transform: none; visibility: visible; }
+.panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.panel h2 { margin: 0; }
+.field { margin-bottom: 1.35rem; }
+.field > label, .field > .label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .45rem; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { flex: 1; font: inherit; font-size: .85rem; padding: .4rem; background: transparent; color: var(--text); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--tint); color: var(--link); }
+.swatches { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+input[type="color"] { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+select, input[type="range"] { width: 100%; font: inherit; }
+select { padding: .4rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 9; display: none; }
+.scrim.open { display: block; }
+@media (max-width: 600px) { .bar nav { display: none; } header.intro { padding-top: 3rem; } h1 { font-size: 1.75rem; } }
+</style>
+</head>
+
+<body>
+<div class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="themeBtn" aria-label="Toggle light and dark mode">Dark mode</button>
+      <button class="btn" id="openPanel" aria-haspopup="dialog">Customize</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="lead" id="tagline"></p>
+  </header>
+
+  <section id="about"><h2>About</h2><div id="about-text"></div></section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by tag"></div>
+    <div id="project-list"></div>
+  </section>
+
+  <section id="skills"><h2>Skills</h2><div class="skills" id="skill-list"></div></section>
+
+  <section id="contact"><h2>Contact</h2><ul class="links" id="contact-list"></ul></section>
+</main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-label="Customize appearance" aria-modal="true">
+  <header><h2>Customize</h2><button class="btn" id="closePanel">Close</button></header>
+
+  <div class="field"><span class="label">Theme</span>
+    <div class="seg" id="themeSeg">
+      <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">System</button>
+    </div>
+  </div>
+
+  <div class="field"><span class="label">Accent color</span>
+    <div class="swatches" id="swatches"></div>
+  </div>
+
+  <div class="field"><label for="font">Font</label>
+    <select id="font">
+      <option value="inter">Inter</option>
+      <option value="plex">IBM Plex Sans</option>
+      <option value="source">Source Sans 3</option>
+      <option value="system">System default</option>
+      <option value="serif">Source Serif 4</option>
+    </select>
+  </div>
+
+  <div class="field"><label for="size">Text size: <span id="sizeOut"></span></label>
+    <input type="range" id="size" min="15" max="21" step="1"></div>
+
+  <div class="field"><label for="width">Content width: <span id="widthOut"></span></label>
+    <input type="range" id="width" min="560" max="960" step="20"></div>
+
+  <div class="field"><span class="label">Spacing</span>
+    <div class="seg" id="densitySeg">
+      <button data-v="compact">Compact</button><button data-v="comfortable">Comfortable</button><button data-v="spacious">Spacious</button>
+    </div>
+  </div>
+
+  <button class="btn" id="reset">Reset to defaults</button>
+</aside>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const PROFILE = {
+  name: 'John Jeboei Derit',
+  role: 'Student at CIIT',
+  tagline: 'I build small, well-structured projects and write about what I learn along the way.',
+  about: [
+    'I’m a student at CIIT, working on software projects that I use to practice design, testing, and clear documentation.',
+    'This page collects the projects I’ve built. Each one links to its source code on GitHub.'
+  ],
+  email: 'you@example.com',
+  github: 'https://github.com/your-username',
+  linkedin: ''
+};
+
+/* Option A: list projects by hand. */
+const PROJECTS = [
+  { title: 'Project One', description: 'A short sentence on what it does and who it helps.', tags: ['Web', 'JavaScript'], repo: 'https://github.com/your-username/project-one', demo: '' },
+  { title: 'Project Two', description: 'Describe the problem you solved and how.', tags: ['Python', 'Data'], repo: 'https://github.com/your-username/project-two', demo: '' },
+  { title: 'Project Three', description: 'Mention what you learned or the main technical choice.', tags: ['Web', 'Design'], repo: 'https://github.com/your-username/project-three', demo: '' }
+];
+
+/* Option B: load repositories automatically. Set your username and it replaces the list above.
+   Repositories you pin by adding the topic "portfolio" on GitHub are shown first. */
+const GITHUB_USER = '';
+
+const SKILLS = [
+  { group: 'Languages', items: 'JavaScript, Python, Java, SQL' },
+  { group: 'Web', items: 'HTML, CSS, React, Node.js' },
+  { group: 'Tools', items: 'Git, GitHub, VS Code, Figma' }
+];
+/* ===== END OF CONTENT ===== */
+
+const $ = (id) => document.getElementById(id);
+const make = (tag, attrs = {}, text) => {
+  const n = document.createElement(tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text) n.textContent = text;
+  return n;
+};
+
+/* ---- Content ---- */
+function renderStatic() {
+  $('name').textContent = PROFILE.name;
+  $('role').textContent = PROFILE.role;
+  $('tagline').textContent = PROFILE.tagline;
+  PROFILE.about.forEach(t => $('about-text').appendChild(make('p', {}, t)));
+  SKILLS.forEach(s => {
+    const d = make('div'); d.append(make('h3', {}, s.group), make('p', {}, s.items));
+    $('skill-list').appendChild(d);
+  });
+  const c = $('contact-list');
+  [['Email', PROFILE.email && 'mailto:' + PROFILE.email, PROFILE.email],
+   ['GitHub', PROFILE.github, PROFILE.github && PROFILE.github.replace('https://', '')],
+   ['LinkedIn', PROFILE.linkedin, PROFILE.linkedin && PROFILE.linkedin.replace('https://', '')]]
+    .forEach(([label, href, text]) => {
+      if (!href) return;
+      const li = make('li'); li.append(label + ': ', make('a', { href }, text)); c.appendChild(li);
+    });
+  $('footer').textContent = '© ' + new Date().getFullYear() + ' ' + PROFILE.name;
+  document.title = PROFILE.name + ' – Portfolio';
+}
+
+let projects = PROJECTS, activeTag = 'All';
+
+function renderProjects() {
+  const list = $('project-list'); list.textContent = '';
+  const shown = projects.filter(p => activeTag === 'All' || p.tags.includes(activeTag));
+  if (!shown.length) { list.appendChild(make('p', { class: 'empty' }, 'No projects match this tag yet.')); return; }
+  shown.forEach(p => {
+    const art = make('article', { class: 'project' });
+    const h = make('h3'); h.appendChild(make('a', { href: p.repo || p.demo || '#' }, p.title));
+    const meta = make('div', { class: 'meta' });
+    if (p.tags.length) meta.appendChild(make('span', {}, p.tags.join(', ')));
+    if (p.repo) meta.appendChild(make('a', { href: p.repo }, 'Source code'));
+    if (p.demo) meta.appendChild(make('a', { href: p.demo }, 'Live demo'));
+    art.append(h, make('p', {}, p.description || ''), meta);
+    list.appendChild(art);
+  });
+}
+
+function renderFilters() {
+  const f = $('filters'); f.textContent = '';
+  const tags = ['All', ...new Set(projects.flatMap(p => p.tags))];
+  if (tags.length < 3) return;
+  tags.forEach(t => {
+    const b = make('button', { class: 'chip', 'aria-pressed': String(t === activeTag) }, t);
+    b.onclick = () => { activeTag = t; renderFilters(); renderProjects(); };
+    f.appendChild(b);
+  });
+}
+
+async function loadGithub() {
+  if (!GITHUB_USER) return;
+  try {
+    const r = await fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=50');
+    if (!r.ok) throw new Error(r.status);
+    const repos = (await r.json()).filter(x => !x.fork && x.name !== GITHUB_USER + '.github.io');
+    repos.sort((a, b) => (b.topics || []).includes('portfolio') - (a.topics || []).includes('portfolio'));
+    projects = repos.map(x => ({
+      title: x.name, description: x.description || 'No description yet.',
+      tags: [x.language, ...(x.topics || []).filter(t => t !== 'portfolio')].filter(Boolean).slice(0, 3),
+      repo: x.html_url, demo: x.homepage || ''
+    }));
+  } catch (e) { /* keep the hand-written list if GitHub can’t be reached */ }
+}
+
+/* ---- Settings ---- */
+const ACCENTS = ['#5b7ba6', '#6b8f7b', '#4f8a8b', '#8179a8', '#7a8594'];
+let settings = loadSettings();
+const save = () => { try { localStorage.setItem('portfolio-settings', JSON.stringify(settings)); } catch (e) {} };
+
+function sync() {
+  applySettings(settings);
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  $('themeBtn').textContent = dark ? 'Light mode' : 'Dark mode';
+  document.querySelectorAll('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === settings.theme)));
+  document.querySelectorAll('#densitySeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === settings.density)));
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === settings.accent)));
+  $('font').value = settings.font;
+  $('size').value = settings.size; $('sizeOut').textContent = settings.size + ' px';
+  $('width').value = settings.width; $('widthOut').textContent = settings.width + ' px';
+  const pick = $('custom'); if (/^#[0-9a-f]{6}$/i.test(settings.accent)) pick.value = settings.accent;
+}
+const set = (k, v) => { settings[k] = v; save(); sync(); };
+
+function initPanel() {
+  const sw = $('swatches');
+  ACCENTS.forEach(c => {
+    const b = make('button', { class: 'sw', 'data-c': c, 'aria-label': 'Accent ' + c, style: 'background:' + c });
+    b.onclick = () => set('accent', c); sw.appendChild(b);
+  });
+  const custom = make('input', { type: 'color', id: 'custom', 'aria-label': 'Custom accent color' });
+  custom.oninput = e => set('accent', e.target.value); sw.appendChild(custom);
+
+  document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => set('theme', b.dataset.v));
+  document.querySelectorAll('#densitySeg button').forEach(b => b.onclick = () => set('density', b.dataset.v));
+  $('font').onchange = e => set('font', e.target.value);
+  $('size').oninput = e => set('size', +e.target.value);
+  $('width').oninput = e => set('width', +e.target.value);
+  $('reset').onclick = () => { settings = Object.assign({}, DEFAULTS); save(); sync(); };
+  $('themeBtn').onclick = () => set('theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+  const toggle = open => {
+    $('panel').classList.toggle('open', open); $('scrim').classList.toggle('open', open);
+    (open ? $('closePanel') : $('openPanel')).focus();
+  };
+  $('openPanel').onclick = () => toggle(true);
+  $('closePanel').onclick = () => toggle(false);
+  $('scrim').onclick = () => toggle(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('panel').classList.contains('open')) toggle(false); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => settings.theme === 'system' && sync());
+}
+
+renderStatic(); initPanel(); sync();
+renderFilters(); renderProjects();
+loadGithub().then(() => { renderFilters(); renderProjects(); });
+</script>
+</body>
+</html>
