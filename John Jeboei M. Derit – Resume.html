@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Jeboei M. Derit – Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6; --paper:#ffffff; --ink:#16213a; --muted:#56627c; --line:#d5dbe7;
+  --accent:#2447c9; --side:#16213a; --side-ink:#e8ecf6; --side-muted:#a3aec7;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c111d; --paper:#141b2c; --ink:#e8ecf6; --muted:#9aa6c0; --line:#26304a;
+    --accent:#8fa8ff; --side:#0f1626; --side-ink:#e8ecf6; --side-muted:#93a0bd; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c111d; --paper:#141b2c; --ink:#e8ecf6; --muted:#9aa6c0; --line:#26304a;
+  --accent:#8fa8ff; --side:#0f1626; --side-ink:#e8ecf6; --side-muted:#93a0bd; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{max-width:980px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:flex-end;gap:10px}
+button{font:600 14px "Source Sans 3",sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.sheet{max-width:980px;margin:12px auto 40px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:290px 1fr}
+aside{background:var(--side);color:var(--side-ink);padding:40px 28px}
+main{padding:40px 38px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;margin:0}
+h1{font-size:2.1rem;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.role{margin:10px 0 0;color:var(--side-muted)}
+aside h2{font-size:1rem;font-weight:700;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid #ffffff2e}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{margin:0 0 9px;font-size:.95rem}
+aside li small{display:block;color:var(--side-muted);font-size:.85rem}
+aside a{color:var(--side-ink);overflow-wrap:anywhere}
+main h2{font-size:1.3rem;font-weight:700;margin:0 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+section{margin-bottom:30px}
+section:last-child{margin-bottom:0}
+.item{margin-bottom:20px}
+.item:last-child{margin-bottom:0}
+.item h3{font-size:1.05rem;font-weight:700}
+.meta{color:var(--muted);font-size:.92rem;margin:2px 0 6px}
+p{margin:0 0 8px;max-width:68ch}
+.item ul{margin:6px 0 0;padding-left:20px}
+.item li{margin-bottom:4px;max-width:66ch}
+@media (max-width:760px){
+  .sheet{grid-template-columns:1fr;margin-top:8px;border-left:0;border-right:0}
+  aside,main{padding:30px 22px}
+}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--ink:#16213a;--muted:#56627c;--line:#d5dbe7;--accent:#2447c9;--side:#16213a;--side-ink:#e8ecf6;--side-muted:#a3aec7;padding:0}
+  .bar{display:none}
+  .sheet{margin:0;border:0;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button type="button" id="theme">Switch theme</button>
+  <button type="button" onclick="window.print()">Save as PDF</button>
+</div>
+
+<div class="sheet">
+  <aside>
+    <h1>John Jeboei M. Derit</h1>
+    <p class="role">BS Computer Science student<br>AI and Cloud Computing</p>
+
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:jeboeiderit@gmail.com">jeboeiderit@gmail.com</a></li>
+      <li>Antipolo, Philippines</li>
+      <li><a href="https://jeboeiderit.github.io/github-portfolio/">Portfolio website</a></li>
+      <li><a href="https://github.com/jeboeiderit">GitHub</a></li>
+    </ul>
+
+    <h2>Skills</h2>
+    <ul>
+      <li>C++<small>Operators, conditions, user input</small></li>
+      <li>Java<small>Console programs, methods, input checks</small></li>
+      <li>SQL<small>Table keys, joins, record queries</small></li>
+      <li>HTML<small>Headings, sections, links</small></li>
+    </ul>
+
+    <h2>Learning next</h2>
+    <ul>
+      <li>JavaScript</li>
+      <li>Node.js</li>
+      <li>C#</li>
+    </ul>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Profile</h2>
+      <p>Computer science student specializing in AI and Cloud Computing. I build small programs and care about asking clear questions of a database or an AI model. I check inputs before I calculate, and I want to design better databases and write prompts that state intent clearly.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>BS Computer Science, AI and Cloud Computing</h3>
+        <div class="meta">CIIT, section BLOCK TECH TRANSFEREE 1</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>Quadratic Function Analyzer</h3>
+        <div class="meta">Java, console application</div>
+        <ul>
+          <li>Built a menu-driven program that evaluates a quadratic function, checks its discriminant, finds real roots, and prints a table of values.</li>
+          <li>Added input validation for a zero leading coefficient, so the program confirms the input still fits the problem before it calculates.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>CIIT Moto Shop</h3>
+        <div class="meta">SQL, relational database design</div>
+        <ul>
+          <li>Modeled orders, customers, employees, and two product catalogs for a motorcycle shop.</li>
+          <li>Used foreign keys and triggers so each order must refer to an item that exists in the right catalog, catching a bad reference before it reaches a sales record.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="item">
+        <h3>Introduction to Prompt Engineering</h3>
+        <div class="meta">Simplilearn SkillUp, 30 Nov 2026, ID 11099025</div>
+        <p>Writing prompts with a clear task and an example.</p>
+      </div>
+      <div class="item">
+        <h3>Programming Fundamentals</h3>
+        <div class="meta">Simplilearn SkillUp, 30 Nov 2026, ID 11102111</div>
+        <p>Breaking problems into decisions and loops.</p>
+      </div>
+      <div class="item">
+        <h3>Introduction to Artificial Intelligence</h3>
+        <div class="meta">Simplilearn SkillUp, 29 Nov 2026, ID 11098413</div>
+        <p>How training examples shape a model's predictions.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Self-development</h2>
+      <div class="item">
+        <h3>Conflict management: Collaborating style</h3>
+        <p>Practiced for two weeks asking teammates what the group wanted to achieve and explaining which parts of my own ideas mattered most. Learned that ideas combine once the shared goal is clear.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
